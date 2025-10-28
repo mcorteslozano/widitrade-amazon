@@ -1,0 +1,5 @@
+doctrine_mongodb:
+    document_managers:
+        default:
+            auto_generate_hydrator_classes: false
+            auto_generate_proxy_classes: false

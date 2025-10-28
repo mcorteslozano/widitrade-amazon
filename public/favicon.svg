@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#FF9900"/>
+  <path d="M20 70 Q30 65, 40 70 Q50 75, 60 70 Q70 65, 80 70" stroke="#232F3E" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="75" cy="68" r="2" fill="#232F3E"/>
+  <text x="50" y="50" font-family="Arial, sans-serif" font-size="45" font-weight="bold" fill="#232F3E" text-anchor="middle" dominant-baseline="middle">a</text>
+</svg>

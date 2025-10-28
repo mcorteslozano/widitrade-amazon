@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Widitrade Amazon{% endblock %}</title>
+
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="alternate icon" type="image/png" href="https://www.amazon.es/favicon.ico">
+
+    {% block stylesheets %}
+        <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
+    {% endblock %}
+</head>
+<body>
+    {% if app.user %}
+        <header class="header-minimal">
+            <div class="container">
+                <div class="header-minimal-content">
+                    <span class="user-info">Bienvenido, {{ app.user.name ?? app.user.email }}</span>
+                    <a href="{{ path('app_logout') }}" class="link-logout">Cerrar sesión</a>
+                </div>
+            </div>
+        </header>
+    {% endif %}
+
+    <main class="main">
+        {% block body %}{% endblock %}
+    </main>
+
+    {% block javascripts %}
+        <script src="{{ asset('js/accordion.js') }}"></script>
+    {% endblock %}
+</body>
+</html>

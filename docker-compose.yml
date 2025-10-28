@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  # Servidor web Nginx
+  nginx:
+    image: nginx:alpine
+    container_name: widitrade_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d
+    depends_on:
+      - php
+    networks:
+      - widitrade
+
+  # PHP-FPM
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: widitrade_php
+    volumes:
+      - ./:/var/www
+    networks:
+      - widitrade
+    depends_on:
+      - mongodb
+    environment:
+      - APP_ENV=dev
+      - APP_SECRET=a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6
+      - MONGODB_URL=mongodb://mongodb:27017
+      - MONGODB_DB=widitrade_amazon
+
+  # MongoDB
+  mongodb:
+    image: mongo:4.4
+    container_name: widitrade_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - widitrade
+    environment:
+      - MONGO_INITDB_DATABASE=widitrade_amazon
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  widitrade:
+    driver: bridge

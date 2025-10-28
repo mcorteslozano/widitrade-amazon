@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Listado de Productos - Widitrade Amazon{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="products-header">
+        <h1>Las 10 Mejores Barras de Sonido en España</h1>
+        <p class="products-count">{{ total_products }} productos disponibles</p>
+    </div>
+
+    {% if products is empty %}
+        <div class="empty-state">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h2>No hay productos disponibles</h2>
+            <p>Ejecuta el comando de importación para cargar productos:</p>
+            <code>php bin/console app:import-products</code>
+        </div>
+    {% else %}
+        <div class="products-grid">
+            {% for product in products %}
+                {% include 'product/_product_card.html.twig' with {'product': product, 'position': loop.index} %}
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
